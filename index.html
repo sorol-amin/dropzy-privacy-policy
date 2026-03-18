@@ -1,1 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Privacy Policy — Falling Objects Catch</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
 
+  :root {
+    --bg:        #0a0814;
+    --surface:   #110e24;
+    --card:      #16122e;
+    --border:    rgba(255,255,255,0.07);
+    --gold:      #ffd166;
+    --violet:    #a78bfa;
+    --green:     #34d399;
+    --red:       #f87171;
+    --text:      #e2dff0;
+    --muted:     rgba(226,223,240,0.5);
+    --accent:    #7c3aed;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Background orbs ── */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -150px; right: -150px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(255,209,102,0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    animation: drift 22s ease-in-out infinite alternate-reverse;
+  }
+
+  @keyframes drift {
+    from { transform: translate(0, 0); }
+    to   { transform: translate(60px, 40px); }
+  }
+
+  /* ── Layout ── */
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── Header ── */
+  header {
+    text-align: center;
+    padding: 72px 0 56px;
+    position: relative;
+  }
+
+  .game-icon {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 20px;
+    animation: floatIcon 3s ease-in-out infinite;
+  }
+  @keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  .game-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(13px, 3vw, 14px);
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 7vw, 52px);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 30%, var(--violet) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 18px;
+  }
+
+  .header-meta {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .header-divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    margin: 28px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ── Summary cards ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 52px;
+  }
+
+  .sum-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .sum-card:hover {
+    border-color: rgba(124,58,237,0.4);
+    transform: translateY(-3px);
+  }
+
+  .sum-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .sum-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .sum-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── Sections ── */
+  .section {
+    margin-bottom: 44px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px 30px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .section:hover { border-color: rgba(124,58,237,0.25); }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--gold));
+    border-radius: 4px 0 0 4px;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--violet);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(18px, 4vw, 22px);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2 .sec-emoji { font-size: 22px; }
+
+  p { color: var(--muted); margin-bottom: 14px; font-size: 15px; }
+  p:last-child { margin-bottom: 0; }
+
+  strong { color: var(--text); font-weight: 500; }
+
+  /* ── Pill list ── */
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .pill-no {
+    background: rgba(52,211,153,0.1);
+    border: 1px solid rgba(52,211,153,0.25);
+    color: var(--green);
+  }
+
+  .pill-local {
+    background: rgba(255,209,102,0.1);
+    border: 1px solid rgba(255,209,102,0.25);
+    color: var(--gold);
+  }
+
+  /* ── Highlight box ── */
+  .highlight {
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .highlight-icon { font-size: 22px; flex-shrink: 0; }
+
+  .highlight p { margin: 0; font-size: 14px; color: rgba(226,223,240,0.75); }
+
+  /* ── Data table ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .data-table th {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--violet);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 12px 14px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .badge-no {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(52,211,153,0.12);
+    color: var(--green);
+    border-radius: 100px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .badge-yes {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,209,102,0.12);
+    color: var(--gold);
+    border-radius: 100px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ── Contact card ── */
+  .contact-card {
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(255,209,102,0.08));
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 18px;
+    padding: 28px;
+    text-align: center;
+    margin-top: 44px;
+  }
+
+  .contact-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .contact-card p { font-size: 14px; margin-bottom: 16px; }
+
+  .contact-email {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .contact-email:hover { background: rgba(255,255,255,0.14); }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 32px 0 0;
+    font-size: 13px;
+    color: rgba(226,223,240,0.25);
+    border-top: 1px solid var(--border);
+    margin-top: 52px;
+  }
+
+  footer span { color: var(--violet); }
+
+  /* ── Responsive ── */
+  @media (max-width: 520px) {
+    .section { padding: 24px 20px; }
+    .data-table th, .data-table td { padding: 9px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ── Header ── -->
+  <header>
+    <span class="game-icon">🧺</span>
+    <p class="game-name">Falling Objects Catch</p>
+    <h1>Privacy Policy</h1>
+    <p class="header-meta">Effective Date: January 1, 2025 &nbsp;·&nbsp; Last Updated: January 1, 2025</p>
+    <div class="header-divider"></div>
+  </header>
+
+  <!-- ── Quick summary cards ── -->
+  <div class="summary-grid">
+    <div class="sum-card">
+      <span class="sum-icon">🔒</span>
+      <div>
+        <div class="sum-title">No Data Collected</div>
+        <div class="sum-body">We collect zero personal information from you.</div>
+      </div>
+    </div>
+    <div class="sum-card">
+      <span class="sum-icon">📴</span>
+      <div>
+        <div class="sum-title">100% Offline</div>
+        <div class="sum-body">No internet required. No servers involved.</div>
+      </div>
+    </div>
+    <div class="sum-card">
+      <span class="sum-icon">📢</span>
+      <div>
+        <div class="sum-title">No Ads</div>
+        <div class="sum-body">Completely ad-free. No third-party trackers.</div>
+      </div>
+    </div>
+    <div class="sum-card">
+      <span class="sum-icon">👶</span>
+      <div>
+        <div class="sum-title">Safe for All Ages</div>
+        <div class="sum-body">Suitable for children and adults alike.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Section 1 ── -->
+  <div class="section">
+    <div class="section-num">Section 01</div>
+    <h2><span class="sec-emoji">👋</span> Introduction</h2>
+    <p>Welcome to <strong>Falling Objects Catch</strong>, a casual arcade game developed for Android. This Privacy Policy explains how we handle information when you use our application.</p>
+    <p>We are committed to protecting your privacy. The short answer is simple: <strong>we do not collect, store, transmit, or share any personal data whatsoever.</strong> This policy describes that commitment in full detail.</p>
+  </div>
+
+  <!-- ── Section 2 ── -->
+  <div class="section">
+    <div class="section-num">Section 02</div>
+    <h2><span class="sec-emoji">📊</span> Information We Collect</h2>
+    <p>Falling Objects Catch collects <strong>no personal information</strong> from its users. The table below outlines every category of data and our handling of each:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Data Category</th>
+          <th>Collected?</th>
+          <th>Shared?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Name / Email / Phone</td>
+          <td><span class="badge-no">✕ Never</span></td>
+          <td><span class="badge-no">✕ Never</span></td>
+        </tr>
+        <tr>
+          <td>Location</td>
+          <td><span class="badge-no">✕ Never</span></td>
+          <td><span class="badge-no">✕ Never</span></td>
+        </tr>
+        <tr>
+          <td>Device identifiers</td>
+          <td><span class="badge-no">✕ Never</span></td>
+          <td><span class="badge-no">✕ Never</span></td>
+        </tr>
+        <tr>
+          <td>Usage / Analytics</td>
+          <td><span class="badge-no">✕ Never</span></td>
+          <td><span class="badge-no">✕ Never</span></td>
+        </tr>
+        <tr>
+          <td>Camera / Microphone</td>
+          <td><span class="badge-no">✕ Never</span></td>
+          <td><span class="badge-no">✕ Never</span></td>
+        </tr>
+        <tr>
+          <td>Contacts / Messages</td>
+          <td><span class="badge-no">✕ Never</span></td>
+          <td><span class="badge-no">✕ Never</span></td>
+        </tr>
+        <tr>
+          <td>High Score (local only)</td>
+          <td><span class="badge-yes">✓ Device only</span></td>
+          <td><span class="badge-no">✕ Never</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight">
+      <span class="highlight-icon">💾</span>
+      <p>The <strong>only</strong> data ever stored is your local high score, saved using Android's on-device storage (AsyncStorage). This number never leaves your device, is never transmitted to any server, and is permanently deleted when you uninstall the app.</p>
+    </div>
+  </div>
+
+  <!-- ── Section 3 ── -->
+  <div class="section">
+    <div class="section-num">Section 03</div>
+    <h2><span class="sec-emoji">🌐</span> Internet & Network Access</h2>
+    <p>Falling Objects Catch does <strong>not require internet access</strong> and does not make any network requests. The game is fully functional in airplane mode and in areas with no connectivity.</p>
+    <p>There are no background services, no data syncing, and no communication with any external servers — ever.</p>
+
+    <div class="pill-list">
+      <span class="pill pill-no">✕ No network requests</span>
+      <span class="pill pill-no">✕ No cloud sync</span>
+      <span class="pill pill-no">✕ No background services</span>
+      <span class="pill pill-no">✕ No API calls</span>
+    </div>
+  </div>
+
+  <!-- ── Section 4 ── -->
+  <div class="section">
+    <div class="section-num">Section 04</div>
+    <h2><span class="sec-emoji">📢</span> Advertising & Third Parties</h2>
+    <p>This application contains <strong>no advertisements</strong> of any kind. We do not integrate any advertising SDKs, analytics platforms, crash-reporting tools, or third-party libraries that collect data.</p>
+    <p>There are no trackers, no pixels, no fingerprinting scripts, and no third-party code that could access your information.</p>
+
+    <div class="pill-list">
+      <span class="pill pill-no">✕ No ads</span>
+      <span class="pill pill-no">✕ No trackers</span>
+      <span class="pill pill-no">✕ No analytics SDK</span>
+      <span class="pill pill-no">✕ No third-party libraries</span>
+    </div>
+  </div>
+
+  <!-- ── Section 5 ── -->
+  <div class="section">
+    <div class="section-num">Section 05</div>
+    <h2><span class="sec-emoji">👶</span> Children's Privacy</h2>
+    <p>Falling Objects Catch is designed to be safe for users of all ages, including children under 13. Since we collect no personal data whatsoever, there is no risk of collecting information from minors.</p>
+    <p>This app fully complies with the <strong>Children's Online Privacy Protection Act (COPPA)</strong> and <strong>Google Play's Families Policy</strong>. No account creation is required, and no personal information is ever requested.</p>
+  </div>
+
+  <!-- ── Section 6 ── -->
+  <div class="section">
+    <div class="section-num">Section 06</div>
+    <h2><span class="sec-emoji">🔐</span> Data Security</h2>
+    <p>Because we collect no personal data, there is nothing to secure on our end. Your high score is stored locally on your device within Android's secure application sandbox, which is inaccessible to other apps.</p>
+    <p>When you <strong>uninstall</strong> the app, all locally stored data — including your high score — is automatically and permanently erased from your device.</p>
+  </div>
+
+  <!-- ── Section 7 ── -->
+  <div class="section">
+    <div class="section-num">Section 07</div>
+    <h2><span class="sec-emoji">✋</span> Your Rights</h2>
+    <p>Since we do not collect any personal data, there is no personal information for us to provide, correct, or delete on our servers. Your data rights include:</p>
+    <p><strong>Right to deletion:</strong> Simply uninstall the app. All local data is immediately and permanently removed from your device.</p>
+    <p><strong>Right to access:</strong> Your only stored data is the high score visible within the app itself.</p>
+    <p>If you have any questions or concerns about your privacy, please contact us using the details below.</p>
+  </div>
+
+  <!-- ── Section 8 ── -->
+  <div class="section">
+    <div class="section-num">Section 08</div>
+    <h2><span class="sec-emoji">📝</span> Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Any changes will be reflected by updating the <strong>"Last Updated"</strong> date at the top of this page.</p>
+    <p>We encourage you to review this policy periodically. Continued use of the app after any changes constitutes your acceptance of the updated policy. Since we collect no data, changes are unlikely to affect your privacy in any meaningful way.</p>
+  </div>
+
+  <!-- ── Contact ── -->
+  <div class="contact-card">
+    <h3>📬 Questions or Concerns?</h3>
+    <p>We're happy to hear from you. Reach out anytime regarding this Privacy Policy or the app.</p>
+    <a href="mailto:your@email.com" class="contact-email">your@email.com</a>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <p>© 2025 <span>Falling Objects Catch</span>. All rights reserved.</p>
+    <p style="margin-top:6px;">This app does not collect personal data · Made with ❤️ for Android</p>
+  </footer>
+
+</div>
+</body>
+</html>
